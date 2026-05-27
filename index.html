@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/2Q==">
+  <title>Mathle – Matematický Wordle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #0f0e11;
+      --surface: #1a1820;
+      --border:  #2e2b38;
+      --accent:  #e8c547;
+      --accent2: #7c5cbf;
+      --green:   #4caf78;
+      --yellow:  #c9a227;
+      --gray:    #3a3748;
+      --text:    #f0edf8;
+      --muted:   #7a7590;
+      --red:     #e05a5a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      width: 100%;
+      max-width: 600px;
+      padding: 24px 20px 0;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 4px; line-height: 1; color: var(--accent); text-shadow: 0 0 40px rgba(232,197,71,0.25); }
+    .logo span { color: var(--accent2); }
+    .tagline { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+
+    .header-btns { display: flex; gap: 8px; padding-bottom: 6px; }
+    .icon-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      width: 34px; height: 34px; border-radius: 50%; font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px; cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .divider { width: 100%; max-width: 600px; height: 1px; background: var(--border); margin: 14px 0 0; position: relative; z-index: 1; }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed; top: 20px; left: 50%;
+      transform: translateX(-50%) translateY(-70px);
+      background: var(--text); color: var(--bg);
+      padding: 10px 22px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; letter-spacing: 1px;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 200; white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── MAIN ── */
+    main {
+      width: 100%; max-width: 600px;
+      padding: 20px 16px 40px;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 20px; position: relative; z-index: 1;
+    }
+
+    /* ── DIFFICULTY SELECTOR ── */
+    .diff-section { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+    .diff-label { font-size: 11px; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; }
+    .diff-btns { display: flex; gap: 10px; }
+
+    .diff-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 24px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px;
+      cursor: pointer; transition: all 0.2s; color: var(--muted);
+    }
+    .diff-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .diff-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(232,197,71,0.08); box-shadow: 0 0 16px rgba(232,197,71,0.15); }
+    .diff-btn.medium.active { border-color: var(--accent2); color: var(--accent2); background: rgba(124,92,191,0.08); box-shadow: 0 0 16px rgba(124,92,191,0.15); }
+    .diff-btn.hard.active { border-color: var(--red); color: var(--red); background: rgba(224,90,90,0.08); box-shadow: 0 0 16px rgba(224,90,90,0.15); }
+
+    .diff-info { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-align: center; min-height: 16px; }
+
+    /* ── EQUATION DISPLAY ── */
+    .equation-display {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 20px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+      letter-spacing: 3px; color: var(--accent);
+      text-align: center; width: 100%;
+    }
+    .equation-display span { color: var(--muted); font-size: 14px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+
+    /* ── GRID ── */
+    .grid-wrap { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%; }
+
+    .grid-row { display: flex; gap: 5px; }
+
+    .tile {
+      width: 52px; height: 52px;
+      border: 2px solid var(--border); border-radius: 6px;
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 26px;
+      color: var(--text); transition: border-color 0.1s;
+      user-select: none; cursor: default;
+    }
+
+    .tile.active { border-color: var(--accent); box-shadow: 0 0 8px rgba(232,197,71,0.2); }
+    .tile.filled { border-color: var(--muted); }
+
+    .tile.correct { background: var(--green);  border-color: var(--green);  color: #fff; animation: pop 0.3s ease; }
+    .tile.present { background: var(--yellow); border-color: var(--yellow); color: #fff; animation: pop 0.3s ease; }
+    .tile.absent  { background: var(--gray);   border-color: var(--gray);   color: var(--muted); animation: pop 0.3s ease; }
+
+    @keyframes pop { 0%{transform:scale(0.85)} 60%{transform:scale(1.08)} 100%{transform:scale(1)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-5px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 40%{transform:translateY(-14px)} }
+
+    .grid-row.shake { animation: shake 0.35s ease; }
+
+    /* ── KEYBOARD ── */
+    .keyboard { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%; }
+    .key-row { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+
+    .key {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text);
+      font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700;
+      width: 52px; height: 48px;
+      cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .key:active { transform: scale(0.93); }
+    .key:hover { border-color: var(--accent); color: var(--accent); }
+
+    .key.wide { width: 72px; font-size: 12px; }
+    .key.enter-key { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 800; }
+    .key.del-key { background: var(--surface); }
+
+    .key.correct { background: var(--green);  border-color: var(--green);  color: #fff; }
+    .key.present { background: var(--yellow); border-color: var(--yellow); color: #fff; }
+    .key.absent  { background: var(--gray);   border-color: var(--gray);   color: var(--muted); }
+
+    /* ── LEGEND ── */
+    .legend {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px;
+      width: 100%;
+    }
+    .legend-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+    .legend-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+    .legend-dot.green  { background: var(--green); }
+    .legend-dot.yellow { background: var(--yellow); }
+    .legend-dot.gray   { background: var(--gray); }
+
+    /* ── NEW GAME BTN ── */
+    .new-game-btn {
+      background: var(--accent); border: none; color: #000;
+      font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px;
+      padding: 12px 40px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    }
+    .new-game-btn:hover { background: #f5d55a; transform: scale(1.03); }
+
+    /* ── END OVERLAY ── */
+    .end-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15,14,17,0.88); backdrop-filter: blur(6px);
+      z-index: 50; align-items: center; justify-content: center;
+    }
+    .end-overlay.open { display: flex; }
+
+    .end-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 28px;
+      max-width: 400px; width: 90%;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 16px; text-align: center;
+    }
+
+    .end-result { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 3px; line-height: 1; }
+    .end-result.win  { color: var(--green); }
+    .end-result.lose { color: var(--red); }
+
+    .end-equation {
+      font-family: 'Bebas Neue', sans-serif; font-size: 28px;
+      letter-spacing: 3px; color: var(--accent);
+      background: rgba(232,197,71,0.08); border: 1px solid rgba(232,197,71,0.3);
+      border-radius: 8px; padding: 10px 24px;
+    }
+
+    .end-msg { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15,14,17,0.85); backdrop-filter: blur(4px);
+      z-index: 60; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 24px;
+      max-width: 400px; width: 90%; position: relative;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal h2 { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 3px; color: var(--accent); margin-bottom: 14px; }
+    .modal p, .modal li { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .modal ul { padding-left: 16px; margin-top: 8px; }
+    .modal ul li { margin-bottom: 6px; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      background: none; border: 1px solid var(--border); color: var(--muted);
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    .ex-eq {
+      font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px;
+      display: flex; gap: 5px; margin: 10px 0 4px; flex-wrap: wrap;
+    }
+    .ex-tile {
+      width: 36px; height: 36px; border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+    }
+
+    /* ── STATS ── */
+    .stats-bar {
+      display: flex; align-items: center; justify-content: space-evenly;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 10px; width: 100%;
+    }
+    .stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--accent); line-height: 1; }
+    .stat-lbl { font-size: 9px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+    .stat-divider { width: 1px; height: 32px; background: var(--border); }
+
+    @media (max-width: 420px) {
+      .tile { width: 44px; height: 44px; font-size: 22px; }
+      .key  { width: 44px; height: 44px; font-size: 13px; }
+      .key.wide { width: 62px; }
+      .logo { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- Help Modal -->
+<div class="modal-overlay" id="helpModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('helpModal').classList.remove('open')">✕</button>
+    <h2>Ako hrať</h2>
+    <p>Uhádni skrytú matematickú rovnicu za <strong style="color:var(--text)">6 pokusov</strong>.</p>
+    <ul>
+      <li>Rovnica musí byť <strong style="color:var(--text)">matematicky správna</strong></li>
+      <li>Hádaš <strong style="color:var(--text)">každý znak</strong> – čísla aj operátory</li>
+      <li>Čísla môžu mať viac číslic (napr. <strong style="color:var(--text)">12</strong>)</li>
+    </ul>
+
+    <div style="margin-top:14px; font-size:10px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;">Farebné signály</div>
+
+    <div class="ex-eq">
+      <div class="ex-tile" style="background:var(--green);color:#fff">3</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">+</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">4</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">=</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">7</div>
+    </div>
+    <p style="font-size:12px;margin-bottom:10px"><strong style="color:var(--green)">Zelená</strong> – správny znak na správnom mieste</p>
+
+    <div class="ex-eq">
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">2</div>
+      <div class="ex-tile" style="background:var(--yellow);color:#fff">*</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">6</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">=</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">1</div>
+    </div>
+    <p style="font-size:12px;margin-bottom:10px"><strong style="color:var(--yellow)">Žltá</strong> – znak je v rovnici, ale na inom mieste</p>
+
+    <div class="ex-eq">
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">5</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">+</div>
+      <div class="ex-tile" style="background:var(--gray);color:var(--muted)">9</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">=</div>
+      <div class="ex-tile" style="background:var(--border);color:var(--muted)">1</div>
+    </div>
+    <p style="font-size:12px"><strong style="color:var(--muted)">Šedá</strong> – znak sa v rovnici nenachádza</p>
+
+    <div style="margin-top:14px; font-size:10px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;">Obtižnosti</div>
+    <p style="font-size:12px">🟢 <strong style="color:var(--text)">Ľahká</strong> – 5 znakov, jednoduché operácie (napr. 3+4=7)</p>
+    <p style="font-size:12px">🟡 <strong style="color:var(--text)">Stredná</strong> – 7 znakov, viac operácií (napr. 12-5=7)</p>
+    <p style="font-size:12px">🔴 <strong style="color:var(--text)">Ťažká</strong> – 9 znakov, zátvorky (napr. (3+4)*2=14)</p>
+  </div>
+</div>
+
+<!-- End Overlay -->
+<div class="end-overlay" id="endOverlay">
+  <div class="end-card">
+    <div class="end-result" id="endResult">VÝHRA!</div>
+    <div class="end-equation" id="endEquation"></div>
+    <div class="end-msg" id="endMsg"></div>
+    <button class="new-game-btn" onclick="document.getElementById('endOverlay').classList.remove('open'); newGame();">NOVÁ HRA</button>
+  </div>
+</div>
+
+<header>
+  <div>
+    <div class="logo">MATHLE<span>.</span></div>
+    <div class="tagline">Matematický Wordle</div>
+  </div>
+  <div class="header-btns">
+    <button class="icon-btn" onclick="document.getElementById('helpModal').classList.add('open')">?</button>
+  </div>
+</header>
+<div class="divider"></div>
+
+<main>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-val" id="sPlayed">0</span><span class="stat-lbl">Odohraných</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-val" id="sWin">0</span><span class="stat-lbl">% výhier</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-val" id="sStreak">0</span><span class="stat-lbl">Séria</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-val" id="sBest">0</span><span class="stat-lbl">Naj. séria</span></div>
+  </div>
+
+  <!-- Difficulty -->
+  <div class="diff-section">
+    <div class="diff-label">Obtiažnosť</div>
+    <div class="diff-btns">
+      <button class="diff-btn easy active"   onclick="setDifficulty('easy')"  >🟢 Ľahká</button>
+      <button class="diff-btn medium"        onclick="setDifficulty('medium')">🟡 Stredná</button>
+      <button class="diff-btn hard"          onclick="setDifficulty('hard')"  >🔴 Ťažká</button>
+    </div>
+    <div class="diff-info" id="diffInfo">5 znakov · jednoduché operácie</div>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid-wrap" id="gridWrap"></div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot green"></div>Správna pozícia</div>
+    <div class="legend-item"><div class="legend-dot yellow"></div>Iná pozícia</div>
+    <div class="legend-item"><div class="legend-dot gray"></div>Nenachádza sa</div>
+  </div>
+
+  <!-- Keyboard -->
+  <div class="keyboard">
+    <div class="key-row" id="krow1"></div>
+    <div class="key-row" id="krow2"></div>
+  </div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  EQUATION GENERATOR
+// ═══════════════════════════════════════════════════
+
+const DIFFICULTIES = {
+  easy: {
+    label: "5 znakov · jednoduché operácie",
+    length: 5,
+    maxTries: 6,
+    generate: generateEasy,
+  },
+  medium: {
+    label: "7 znakov · väčšie čísla",
+    length: 7,
+    maxTries: 6,
+    generate: generateMedium,
+  },
+  hard: {
+    label: "9+ znakov · zátvorky a viac operácií",
+    length: null, // variabilná
+    maxTries: 6,
+    generate: generateHard,
+  },
+};
+
+// Ľahká: a OP b = c  (5 znakov: jednociferné čísla)
+function generateEasy() {
+  const ops = ['+', '-', '*'];
+  let attempts = 0;
+  while (attempts++ < 500) {
+    const a = rnd(1, 9);
+    const b = rnd(1, 9);
+    const op = pick(ops);
+    let c;
+    if (op === '+') c = a + b;
+    else if (op === '-') c = a - b;
+    else c = a * b;
+    if (c > 0 && c <= 99) {
+      const eq = `${a}${op}${b}=${c}`;
+      if (eq.length === 5) return eq;
+    }
+  }
+  return "3+4=7";
+}
+
+// Stredná: a OP b = c  (7 znakov: väčšie čísla)
+function generateMedium() {
+  const ops = ['+', '-', '*'];
+  let attempts = 0;
+  while (attempts++ < 1000) {
+    const op = pick(ops);
+    let a, b, c;
+    if (op === '+') {
+      a = rnd(10, 99); b = rnd(1, 9); c = a + b;
+      if (c > 99) continue;
+      const eq = `${a}+${b}=${c}`;
+      if (eq.length === 7) return eq;
+    } else if (op === '-') {
+      a = rnd(10, 99); b = rnd(1, a-1); c = a - b;
+      if (c <= 0) continue;
+      const eq = `${a}-${b}=${c}`;
+      if (eq.length === 7) return eq;
+    } else {
+      a = rnd(2, 9); b = rnd(2, 9); c = a * b;
+      const eq = `${a}*${b}=${c}`;
+      if (eq.length === 7) return eq;
+    }
+  }
+  return "12+5=17";
+}
+
+// Ťažká: výrazy so zátvorkami
+function generateHard() {
+  const templates = [
+    // (a+b)*c=d
+    () => {
+      const a = rnd(1,9), b = rnd(1,9), c = rnd(2,9);
+      const d = (a+b)*c;
+      if (d > 0 && d <= 99) return `(${a}+${b})*${c}=${d}`;
+    },
+    // (a-b)*c=d
+    () => {
+      const a = rnd(2,9), b = rnd(1,a-1), c = rnd(2,9);
+      const d = (a-b)*c;
+      if (d > 0 && d <= 99) return `(${a}-${b})*${c}=${d}`;
+    },
+    // a*(b+c)=d
+    () => {
+      const a = rnd(2,9), b = rnd(1,9), c = rnd(1,9);
+      const d = a*(b+c);
+      if (d > 0 && d <= 99) return `${a}*(${b}+${c})=${d}`;
+    },
+    // a*b+c=d
+    () => {
+      const a = rnd(2,9), b = rnd(2,9), c = rnd(1,9);
+      const d = a*b+c;
+      if (d > 0 && d <= 99) {
+        const eq = `${a}*${b}+${c}=${d}`;
+        if (eq.length >= 8) return eq;
+      }
+    },
+    // a+b*c=d
+    () => {
+      const a = rnd(1,9), b = rnd(2,9), c = rnd(2,9);
+      const d = a+b*c;
+      if (d > 0 && d <= 99) {
+        const eq = `${a}+${b}*${c}=${d}`;
+        if (eq.length >= 8) return eq;
+      }
+    },
+    // a*b-c=d
+    () => {
+      const a = rnd(2,9), b = rnd(2,9), c = rnd(1,9);
+      const d = a*b-c;
+      if (d > 0 && d <= 99) {
+        const eq = `${a}*${b}-${c}=${d}`;
+        if (eq.length >= 8) return eq;
+      }
+    },
+    // (a+b+c)=d
+    () => {
+      const a = rnd(10,99), b = rnd(10,99);
+      const d = a + b;
+      if (d <= 999) {
+        const eq = `${a}+${b}=${d}`;
+        if (eq.length >= 8) return eq;
+      }
+    },
+  ];
+
+  for (let i = 0; i < 200; i++) {
+    const tpl = pick(templates);
+    const result = tpl();
+    if (result && result.length >= 8) return result;
+  }
+  return "(3+4)*2=14";
+}
+
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+// ═══════════════════════════════════════════════════
+//  GAME STATE
+// ═══════════════════════════════════════════════════
+let difficulty  = 'easy';
+let TARGET      = '';
+let MAX_TRIES   = 6;
+let EQ_LEN      = 5;
+let guesses     = [];
+let current     = '';
+let gameState   = 'playing';
+let keyColors   = {};
+let stats       = loadStats();
+
+// ═══════════════════════════════════════════════════
+//  KEYBOARD LAYOUT
+// ═══════════════════════════════════════════════════
+const KEY_ROWS = [
+  ['7','8','9','*','/','+','-','(',')'],
+  ['4','5','6','1','2','3','0','=','⌫','ENTER'],
+];
+
+function buildKeyboard() {
+  KEY_ROWS.forEach((row, ri) => {
+    const el = document.getElementById(`krow${ri+1}`);
+    el.innerHTML = '';
+    row.forEach(k => {
+      const btn = document.createElement('button');
+      btn.className = 'key';
+      if (k === 'ENTER') btn.classList.add('wide', 'enter-key');
+      if (k === '⌫')    btn.classList.add('wide', 'del-key');
+      btn.textContent = k;
+      btn.dataset.key = k;
+      btn.addEventListener('click', () => handleKey(k));
+      el.appendChild(btn);
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  DIFFICULTY
+// ═══════════════════════════════════════════════════
+function setDifficulty(diff) {
+  difficulty = diff;
+  document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.diff-btn.${diff}`).classList.add('active');
+  document.getElementById('diffInfo').textContent = DIFFICULTIES[diff].label;
+  newGame();
+}
+
+// ═══════════════════════════════════════════════════
+//  NEW GAME
+// ═══════════════════════════════════════════════════
+function newGame() {
+  const cfg = DIFFICULTIES[difficulty];
+  TARGET    = cfg.generate();
+  EQ_LEN    = TARGET.length;
+  MAX_TRIES = cfg.maxTries;
+  guesses   = [];
+  current   = '';
+  gameState = 'playing';
+  keyColors = {};
+
+  buildGrid();
+  buildKeyboard();
+  renderAll();
+}
+
+// ═══════════════════════════════════════════════════
+//  GRID
+// ═══════════════════════════════════════════════════
+function buildGrid() {
+  const wrap = document.getElementById('gridWrap');
+  wrap.innerHTML = '';
+  for (let r = 0; r < MAX_TRIES; r++) {
+    const row = document.createElement('div');
+    row.className = 'grid-row';
+    row.id = `row-${r}`;
+    for (let c = 0; c < EQ_LEN; c++) {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.id = `tile-${r}-${c}`;
+      row.appendChild(tile);
+    }
+    wrap.appendChild(row);
+  }
+}
+
+function renderAll() {
+  guesses.forEach((g, ri) => applyGuessColors(ri, g));
+  if (gameState === 'playing') renderCurrentRow();
+  updateKeyboard();
+  updateStatsBar();
+}
+
+function renderCurrentRow() {
+  const ri = guesses.length;
+  if (ri >= MAX_TRIES) return;
+  for (let c = 0; c < EQ_LEN; c++) {
+    const tile = document.getElementById(`tile-${ri}-${c}`);
+    if (!tile) continue;
+    tile.textContent = current[c] || '';
+    tile.className = 'tile';
+    if (current[c])       tile.classList.add('filled');
+    else if (c === current.length) tile.classList.add('active');
+  }
+}
+
+function applyGuessColors(rowIdx, guess, animate = false) {
+  const result = evaluate(guess);
+  for (let c = 0; c < EQ_LEN; c++) {
+    const tile = document.getElementById(`tile-${rowIdx}-${c}`);
+    if (!tile) continue;
+    tile.textContent = guess[c];
+    if (animate) {
+      const delay = c * 80;
+      setTimeout(() => {
+        tile.className = `tile ${result[c]}`;
+      }, delay);
+    } else {
+      tile.className = `tile ${result[c]}`;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  EVALUATE
+// ═══════════════════════════════════════════════════
+function evaluate(guess) {
+  const result = Array(EQ_LEN).fill('absent');
+  const tArr = TARGET.split('');
+  const gArr = guess.split('');
+  const used = Array(EQ_LEN).fill(false);
+
+  // Kolo 1: exact
+  for (let i = 0; i < EQ_LEN; i++) {
+    if (gArr[i] === tArr[i]) {
+      result[i] = 'correct';
+      used[i] = true;
+      gArr[i] = null;
+    }
+  }
+  // Kolo 2: present
+  for (let i = 0; i < EQ_LEN; i++) {
+    if (result[i] === 'correct') continue;
+    for (let j = 0; j < EQ_LEN; j++) {
+      if (!used[j] && gArr[i] === tArr[j]) {
+        result[i] = 'present';
+        used[j] = true;
+        break;
+      }
+    }
+  }
+  return result;
+}
+
+function updateKeyColors(guess) {
+  const result = evaluate(guess);
+  const priority = { correct:3, present:2, absent:1 };
+  guess.split('').forEach((ch, i) => {
+    const cur = keyColors[ch];
+    if (!cur || priority[result[i]] > priority[cur]) keyColors[ch] = result[i];
+  });
+}
+
+function updateKeyboard() {
+  document.querySelectorAll('.key[data-key]').forEach(btn => {
+    const k = btn.dataset.key;
+    const cls = keyColors[k];
+    if (cls) {
+      btn.className = 'key';
+      if (btn.dataset.key === 'ENTER') btn.classList.add('wide','enter-key');
+      if (btn.dataset.key === '⌫')    btn.classList.add('wide','del-key');
+      btn.classList.add(cls);
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  INPUT
+// ═══════════════════════════════════════════════════
+const VALID_CHARS = new Set('0123456789+-*/()=');
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === 'Enter')     { handleKey('ENTER'); return; }
+  if (e.key === 'Backspace') { handleKey('⌫');    return; }
+  if (VALID_CHARS.has(e.key)) handleKey(e.key);
+});
+
+function handleKey(k) {
+  if (gameState !== 'playing') return;
+  if (k === '⌫') {
+    if (current.length > 0) { current = current.slice(0, -1); renderCurrentRow(); }
+    return;
+  }
+  if (k === 'ENTER') { submitGuess(); return; }
+  if (current.length < EQ_LEN) {
+    current += k;
+    renderCurrentRow();
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  SUBMIT
+// ═══════════════════════════════════════════════════
+function submitGuess() {
+  if (current.length < EQ_LEN) {
+    showToast('Príliš krátke!');
+    shakeRow(guesses.length);
+    return;
+  }
+
+  // Musí obsahovať =
+  if (!current.includes('=')) {
+    showToast('Rovnica musí obsahovať =');
+    shakeRow(guesses.length);
+    return;
+  }
+
+  // Musí byť matematicky správna
+  if (!isValidEquation(current)) {
+    showToast('Nesprávna rovnica!');
+    shakeRow(guesses.length);
+    return;
+  }
+
+  const rowIdx = guesses.length;
+  guesses.push(current);
+  current = '';
+
+  applyGuessColors(rowIdx, guesses[rowIdx], true);
+  updateKeyColors(guesses[rowIdx]);
+
+  const totalDelay = EQ_LEN * 80 + 200;
+
+  setTimeout(() => {
+    updateKeyboard();
+    if (guesses[rowIdx] === TARGET) {
+      gameState = 'won';
+      bounceRow(rowIdx);
+      const msgs = ['Neuveriteľné! 🧮','Fantastické!','Výborne!','Dobre!','Ušlo to...','Uhádol!'];
+      showToast(msgs[rowIdx] || 'Správne!');
+      recordResult(true, rowIdx + 1);
+      setTimeout(() => showEndScreen(true), 1800);
+    } else if (guesses.length >= MAX_TRIES) {
+      gameState = 'lost';
+      showToast(TARGET, 3000);
+      recordResult(false, null);
+      setTimeout(() => showEndScreen(false), 2200);
+    }
+    updateStatsBar();
+  }, totalDelay);
+}
+
+// ═══════════════════════════════════════════════════
+//  EQUATION VALIDATION
+// ═══════════════════════════════════════════════════
+function isValidEquation(eq) {
+  const eqIdx = eq.indexOf('=');
+  if (eqIdx === -1 || eqIdx === 0 || eqIdx === eq.length - 1) return false;
+
+  const lhs = eq.substring(0, eqIdx);
+  const rhs = eq.substring(eqIdx + 1);
+
+  try {
+    // Bezpečné vyhodnotenie - iba čísla a matematické operátory
+    if (!/^[\d+\-*/().]+$/.test(lhs)) return false;
+    if (!/^\d+$/.test(rhs)) return false;
+
+    const lhsVal = Function('"use strict"; return (' + lhs + ')')();
+    const rhsVal = parseInt(rhs, 10);
+
+    if (!Number.isFinite(lhsVal)) return false;
+    if (lhsVal !== rhsVal) return false;
+    if (rhsVal <= 0) return false;
+    if (!Number.isInteger(lhsVal)) return false;
+
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  ANIMATIONS
+// ═══════════════════════════════════════════════════
+function shakeRow(ri) {
+  const row = document.getElementById(`row-${ri}`);
+  if (!row) return;
+  row.classList.add('shake');
+  setTimeout(() => row.classList.remove('shake'), 400);
+}
+
+function bounceRow(ri) {
+  for (let c = 0; c < EQ_LEN; c++) {
+    const t = document.getElementById(`tile-${ri}-${c}`);
+    if (!t) continue;
+    t.style.animation = 'none';
+    t.offsetHeight;
+    t.style.animation = `bounce 0.5s ease ${c * 0.07}s`;
+    setTimeout(() => { if(t) t.style.animation = ''; }, 700 + c*70);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  END SCREEN
+// ═══════════════════════════════════════════════════
+function showEndScreen(won) {
+  const overlay = document.getElementById('endOverlay');
+  document.getElementById('endResult').textContent  = won ? 'SPRÁVNE!' : 'SMOLA!';
+  document.getElementById('endResult').className    = `end-result ${won ? 'win' : 'lose'}`;
+  document.getElementById('endEquation').textContent = TARGET;
+  document.getElementById('endMsg').textContent = won
+    ? `Uhádol si za ${guesses.length} ${guesses.length === 1 ? 'pokus' : guesses.length < 5 ? 'pokusy' : 'pokusov'}!`
+    : `Správna rovnica bola: ${TARGET}`;
+  overlay.classList.add('open');
+}
+
+// ═══════════════════════════════════════════════════
+//  STATS
+// ═══════════════════════════════════════════════════
+function loadStats() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem('mathle_stats') || '{}');
+    return { played: s.played||0, won: s.won||0, streak: s.streak||0, maxStreak: s.maxStreak||0 };
+  } catch { return { played:0, won:0, streak:0, maxStreak:0 }; }
+}
+
+function saveStats() {
+  try { sessionStorage.setItem('mathle_stats', JSON.stringify(stats)); } catch {}
+}
+
+function recordResult(won, guessCount) {
+  stats.played++;
+  if (won) { stats.won++; stats.streak++; stats.maxStreak = Math.max(stats.maxStreak, stats.streak); }
+  else      { stats.streak = 0; }
+  saveStats();
+}
+
+function updateStatsBar() {
+  const pct = stats.played > 0 ? Math.round(stats.won / stats.played * 100) : 0;
+  document.getElementById('sPlayed').textContent  = stats.played;
+  document.getElementById('sWin').textContent     = pct;
+  document.getElementById('sStreak').textContent  = stats.streak;
+  document.getElementById('sBest').textContent    = stats.maxStreak;
+}
+
+// ═══════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg, dur = 1600) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// Close modals on outside click
+document.getElementById('helpModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('helpModal'))
+    document.getElementById('helpModal').classList.remove('open');
+});
+
+// ═══════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════
+buildKeyboard();
+newGame();
+</script>
+</body>
+</html>
